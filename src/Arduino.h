@@ -66,6 +66,9 @@ struct ESPMock {
   uint32_t getFreeHeap() { return heapValue("CROSSPOINT_SIM_FREE_HEAP"); }
   void restart() {}
   uint32_t getHeapSize() { return HEAP_SIZE; }
+  // CrossByte fork addition: arduino-esp32 API emulation; the simulator
+  // models a device without a PSRAM chip (see FORKING.md platform gaps).
+  uint32_t getPsramSize() { return 0; }
   uint32_t getMinFreeHeap() { return getFreeHeap(); }
   uint32_t getMaxAllocHeap() {
     return std::min(heapValue("CROSSPOINT_SIM_MAX_ALLOC_HEAP"), getFreeHeap());

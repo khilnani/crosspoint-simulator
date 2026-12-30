@@ -779,7 +779,7 @@ void WebServer::setContentLength(size_t len) {
 }
 
 int WebServer::method() { return impl_->currentMethod; }
-String WebServer::uri() { return impl_->currentUri; }
+String WebServer::uri() const { return impl_->currentUri; }
 bool WebServer::hasArg(const char* name) {
   publishArguments();
   for (int i = 0; i < _currentArgCount; ++i)
